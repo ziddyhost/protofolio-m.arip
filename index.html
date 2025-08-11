@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio SMP</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+        overflow-x: hidden;
+    }
+
+    /* Efek Pop-Up */
+    .container {
+        max-width: 400px;
+        margin: 50px auto;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        animation: popup 0.8s ease-out;
+    }
+    @keyframes popup {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Foto Profil */
+    .profile-img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid white;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    }
+
+    h1 {
+        margin: 10px 0;
+        font-size: 24px;
+        color: #fff;
+    }
+
+    h2 {
+        font-size: 18px;
+        color: #d0e6ff;
+        margin-bottom: 15px;
+    }
+
+    /* Kotak Keterangan */
+    .info-box {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 15px;
+        border-radius: 10px;
+        margin: 10px 0;
+        text-align: left;
+        box-shadow: 0 0 10px rgba(255,255,255,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .info-box:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 20px rgba(255,255,255,0.3);
+    }
+    .info-title {
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #fff;
+    }
+    .info-text {
+        font-size: 14px;
+        color: #f0f0f0;
+    }
+
+    /* Tombol Sound */
+    .sound-btn {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 10px;
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+    .sound-btn img {
+        width: 25px;
+        height: 25px;
+    }
+
+    /* Efek Asap Putih Bergerak */
+    .smoke {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 200%;
+        height: 200%;
+        background: url('https://i.ibb.co/VB2nWj2/smoke.png') repeat;
+        background-size: cover;
+        animation: moveSmoke 60s linear infinite;
+        opacity: 0.1;
+        z-index: -1;
+    }
+    @keyframes moveSmoke {
+        from { transform: translate(0, 0); }
+        to { transform: translate(-50%, -50%); }
+    }
+
+    /* Sosial Media */
+    .social-links {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+    .social-links a {
+        display: inline-block;
+        transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .social-links img {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+    }
+    .social-links a:hover {
+        transform: scale(1.2);
+        filter: brightness(1.2);
+    }
+</style>
+</head>
+<body>
+
+<!-- Efek Asap -->
+<div class="smoke"></div>
+
+<!-- Tombol Sound -->
+<div class="sound-btn" onclick="toggleMusic()">
+    <img id="sound-icon" src="https://cdn-icons-png.flaticon.com/512/727/727245.png" alt="Sound">
+</div>
+
+<!-- Musik -->
+<audio id="bg-music" loop>
+    <source src="smp2.mp3" type="audio/mp3">
+</audio>
+
+<!-- Konten Portfolio -->
+<div class="container">
+    <img src="https://files.catbox.moe/cyyaqa.jpg" alt="Foto Profil" class="profile-img">
+    <h1>Arip Mustaqim</h1>
+    <h2>SMP Negeri 53 Jakarta Utara</h2>
+
+    <div class="info-box">
+        <div class="info-title">Hobi</div>
+        <div class="info-text">My hobby is playing soccer and I like things about robots like coding.</div>
+    </div>
+
+    <div class="info-box">
+        <div class="info-title">Pelajaran Favorit</div>
+        <div class="info-text">I like lessons, mathematics, informatics, ipa</div>
+    </div>
+
+    <div class="info-box">
+        <div class="info-title">About Me</div>
+        <div class="info-text">
+            My name is [MUHAMMAD ARIP MUSTAQIM], and I am currently studying at SMP 53 Jakarta. I have a strong passion for technology, especially in coding and robotics. I enjoy creating programs, building robots, and exploring innovative ideas that can solve real-world problems. My goal is to keep learning and improving my skills so that I can contribute to the future of technology.
+        </div>
+    </div>
+
+    <!-- Sosial Media -->
+    <div class="social-links">
+        <a href="https://www.instagram.com/zidddyyyyy0__0?igsh=MWgydmk0Mmc4cGJ0MA==" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+        </a>
+        <a href="https://wa.me/6281617683662" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+        </a>
+        <a href="https://www.tiktok.com/@mode_ransomware?_t=ZS-8yn40A57uoq&_r=1" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/512/3046/3046120.png" alt="TikTok">
+        </a>
+    </div>
+</div>
+
+<script>
+    let music = document.getElementById("bg-music");
+    let icon = document.getElementById("sound-icon");
+    let isPlaying = false;
+
+    function toggleMusic() {
+        if (isPlaying) {
+            music.pause();
+            icon.src = "https://cdn-icons-png.flaticon.com/512/727/727245.png";
+        } else {
+            music.play();
+            icon.src = "https://cdn-icons-png.flaticon.com/512/727/727240.png";
+        }
+        isPlaying = !isPlaying;
+    }
+</script>
+
+</body>
+</html>
